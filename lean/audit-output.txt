@@ -1,0 +1,3 @@
+'StretchedQueue.stretched_queue_has_decoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StretchedQueue.yablo_minor_not_paradoxical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StretchedQueue.countable_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]

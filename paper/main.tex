@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{191D26}
+\definecolor{blue}{HTML}{324FB0}
+\definecolor{pale}{HTML}{EFF2FD}
+\definecolor{muted}{HTML}{525865}
+\definecolor{hair}{HTML}{CED3DE}
+\hypersetup{pdftitle={A Yablo minor without a paradox},pdfauthor={Mack Grenfell},
+pdfsubject={A counterexample to the sufficiency direction of Conjecture 4.24 of Beringer and Schindler},
+linkcolor=blue,citecolor=blue,urlcolor=blue}
+\pagestyle{fancy}\fancyhf{}\renewcommand\headrulewidth{0pt}
+\fancyhead[L]{\small\itshape\color{muted}A Yablo minor without a paradox}
+\fancyhead[R]{\small\color{muted}Mack Grenfell\hspace{1.5em}\color{blue}\thepage}
+\newcommand{\sect}[2]{\par\noindent{\large\bfseries{\color{blue}#1}\hspace{.7em}#2}\par\nobreak\vspace{1.6mm}\noindent\ignorespaces}
+\newcommand{\para}[1]{\par\addvspace{2.1mm}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\N}{\mathbb N}
+\newcommand{\LT}{\mathcal L_T}
+\newcommand{\out}{\operatorname{out}}
+\newcommand{\sep}{\par\noindent{\color{hair}\rule{\linewidth}{.5pt}}\par}
+\newcommand{\link}[2]{\href{#1}{\textit{#2}}}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.045}
+\raggedbottom
+\begin{document}
+\color{ink}\thispagestyle{empty}
+\noindent{\fontsize{26}{31}\selectfont A Yablo minor without a paradox\par}
+\vspace{2mm}
+\noindent Mack Grenfell\hfill{\color{muted}29 December 2026}
+\sep
+\vspace{2mm}
+\noindent\textbf{Abstract.}\enspace
+Beringer and Schindler conjectured that a reference graph in first-order arithmetic with a truth predicate is dangerous if and only if it contains a directed cycle or has Yablo's graph as a finitary minor. We give counterexamples to sufficiency. In a family indexed by infinite binary sequences, every graph has the minor, yet at most countably many allow a labelling with no consistent assignment of truth values. The argument works for any fixed countable language with infinitely many constant sentences. It uses the freedom in Definition~2.8 of~\cite{bs} to draw arrows a sentence does not need.
+\vspace{5mm}
+
+\sect{1}{Stretching the queue}
+In Yablo's paradox~\cite{y}, each sentence says that every later sentence is false. A true sentence would leave only false ones after it, making the very next one true. If all were false, the first would be true. The graph of references is \(Y=(\N,{<})\), with \(\N\) starting at zero.
+
+Insert a chain of \(k(m)\ge1\) new vertices in front of each \(q_m\), for \(m\ge1\).
+Every earlier \(q_n\) points to the \emph{same} first vertex \(e_m\) of that chain.
+Each chain points along its length to \(q_m\). These are all the arrows of \(G_k\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ q/.style={circle,fill=ink,inner sep=2.55pt},
+ c/.style={circle,draw=blue,fill=white,line width=.8pt,inner sep=1.8pt},
+ a/.style={-{Stealth[length=4.4pt,width=3.5pt]},color=ink,line width=.55pt,shorten >=1.4pt,shorten <=1.4pt},
+ b/.style={a,color=blue}]
+\foreach \x/\y in {-.35/.35,1.25/2.85,3.75/6.45,7.35/11.15}
+ \fill[pale,rounded corners=6pt] (\x,-.4) rectangle (\y,.4);
+\foreach \i/\x in {0/0,1/2.5,2/6.1,3/10.8}{
+ \node[q] (q\i) at (\x,0) {};
+ \node[below] at (\x,-.45){\(q_\i\)};}
+\foreach \i/\x in {1/1.6,2/4.1,3/7.7}{
+ \node[c] (e\i) at (\x,0) {};
+ \node[below,blue] at (\x,-.45){\(e_\i\)};}
+\node[c] (u) at (5.1,0) {};
+\node[c] (v) at (8.73,0) {};
+\node[c] (w) at (9.77,0) {};
+\foreach \x/\y in {q0/e1,q1/e2,q2/e3} \draw[b] (\x)--(\y);
+\foreach \x/\y in {e1/q1,e2/u,u/q2,e3/v,v/w,w/q3} \draw[a] (\x)--(\y);
+\draw[b] (q0) to[out=52,in=128] (e2);
+\draw[b] (q0) to[out=68,in=112,looseness=.79] (e3);
+\draw[b] (q1) to[out=42,in=138] (e3);
+\draw[b] (q3)--(12.0,0);
+\node at (12.42,0){\(\cdots\)};
+\end{tikzpicture}
+
+\parbox{.94\linewidth}{\small\color{muted}The first four blocks for \(k(m)=m\). Collapsing each shaded block gives back the queue. The counterexamples below use much longer chains.}
+\end{center}
+
+\noindent The graph is acyclic and rooted at \(q_0\). The singleton \(\{q_0\}\) and each chain together with its final \(q_m\) witness a finitary \(Y\) minor~\cite[Definitions 6.4--6.5]{bs}. The blocks are finite and disjoint, with arrows between distinct blocks exactly from earlier to later. Within each block the entry reaches the exit.
+
+\para{Theorem}For each countable language with infinitely many constant sentences there is a strictly increasing \(k\) such that \(G_k\) is isomorphic to a reference graph, and \emph{every} reference graph isomorphic to \(G_k\) admits an acceptable decoration. Hence \(G_k\) is not dangerous, refuting the sufficiency direction of~\cite[Conjecture 4.24]{bs} as stated.
+
+\para{Idea of the proof}
+Choose the lengths so that the first \(m\) bits of an infinite sequence can be read from the size of block \(m\). If a labelling fails, one of its sentences must draw on infinitely many blocks. The lengths then let us recover which sequence we started with. A single sentence cannot witness failure for two different sequences, and we have only countably many sentences to use.
+\vfill
+\sep
+{\small\color{muted}\noindent
+AI-written preprint. Mack Grenfell directed the project. Claude developed the proof and its Lean formalisation. OpenAI Codex combined the drafts and extended the formal check. No human expert has reviewed the mathematics. See page~4 for the scope of verification.\par}
+
+\newpage
+\sect{2}{What a sentence can see}
+Fix a countably infinite set \(L\) of sentences, numbered by \(\N\). Each sentence \(b\) has a truth function \(V_b\colon\mathcal P(L)\to\{0,1\}\). In the language \(\LT\) of first-order arithmetic with a truth predicate \(T\), \(V_b(X)\) is the value of \(b\) in \((\N,X)\), using sentence codes for \(X\). We assume only that infinitely many \(V_b\) are constant, as happens for sentences without \(T\).
+
+A set \(S\subseteq L\) \emph{supports} a function \(F\) if \(F(X)=F(X\cap S)\) for all \(X\). If \(S\) and \(U\) support \(F\), so does \(S\cap U\), by applying the identity twice. Every superset of a support is a support.
+
+In the terminology of~\cite[Definitions 2.5--2.13]{bs}, a \emph{reference graph} of \(a\) has vertices in \(L\), all reachable from \(a\), and \(\out(b)\) supports \(V_b\) at each vertex \(b\). An \emph{acceptable decoration} is an assignment \(d\) of bits to vertices such that, for \(X=\{b:d(b)=1\}\),
+\[
+ d(b)=V_b(X\cap\out(b))=V_b(X)\qquad\text{at every vertex }b.
+\]
+A sentence is \emph{r-paradoxical} if none of its reference graphs admits such a decoration. A graph is \emph{dangerous} if it is isomorphic to a reference graph of some r-paradoxical sentence.
+
+For instance, the sentence asserting that \(c\) is true may point to \(c\) alone or to both \(c\) and \(d\). The arrow to \(d\) is superfluous. A sentence such as \(0=0\) can point to any set at all, since the empty set already supports it.
+
+Labelling \(G_k\) with distinct constant sentences makes it a reference graph. The question is what happens under \emph{all other} valid labellings.
+
+\para{Chains intrinsic to the language}
+If a nonconstant \(V_b\) has a singleton support \(\{c\}\), then \(c\) is unique by intersection. Write \(b^+=c\). The value of \(b\) copies or negates the membership bit of \(c\). Call \(b\) \emph{proper} if \(V_b\) is nonconstant and has no singleton support. Starting at \(b\), follow \(+\) for as long as possible. This chain is determined before any graph is chosen.
+
+If \(b\) occurs in a reference graph, \(b^+\), when defined, is an out-neighbour. Otherwise intersecting the two supports would make \(V_b\) constant. Thus in any labelling of \(G_k\) these chains follow arrows and never cycle. Call a sentence \emph{open} if its chain ends at a proper sentence, and write \(\ell(b)\) for the number of sentences in that chain, including both endpoints.
+
+\para{One choice of values for all graphs}
+Settle, once for the whole language, the chains that end at a constant or continue forever without repetition. In the first case propagate the constant value backwards. In the second, group sentences whose chains meet. Give the least numbered member of each class value zero. Propagate forwards along its chain by inverting each copy or negation, then backwards along every branch to the first meeting point. This is consistent because meeting chains have the same tail.
+
+Let \(X'\) replace the membership bits of these settled sentences in \(X\) by their assigned values and leave all other bits alone. Define
+\[
+                         F_b(X)=V_b(X').
+\]
+The same \(F_b\) will be used wherever \(b\) occurs. This is what lets us compare labellings of different graphs.
+
+\newpage
+\sect{3}{Counting the exceptions}
+Fix a valid labelling of \(G_k\) and use vertex names also for their labels. Each inserted vertex before \(q_m\) has just one outgoing arrow. If \(e_m\) is open, its chain therefore runs all the way to \(q_m\), which is open too. For each \(n\),
+\[
+ S_n=\{e_m:m>n,\ e_m\text{ open}\}\quad\text{supports } F_{q_n}.
+\]
+Indeed, the inputs outside \(S_n\) among the out-neighbours of \(q_n\) have already been settled in \(X'\).
+
+\para{Lemma}\emph{If each open \(q_n\) has \(F_{q_n}\) supported by a finite subset of \(S_n\), the labelling admits an acceptable decoration.}
+
+\begin{proof}
+Leave a variable for each open \(q_m\). Each open vertex on the chain before it copies or negates that variable, by propagation backwards. Give every settled vertex its assigned value. This accounts for all vertices, since cycles are impossible.
+
+For an open \(q_n\) impose \(d(q_n)=F_{q_n}(X)\), where \(X\) consists of the vertices assigned one. Apart from the left side, the equation uses only finitely many variables, all with indices greater than \(n\). Any finite list of equations can be solved in decreasing order of index, freely fixing the other variables first. The equations define closed subsets of a countable product of two-point spaces. Compactness gives a simultaneous solution.
+
+The assignments already satisfy the chain and settled equations. At each open \(q_n\), \(X'\) and \(X\) agree on all out-neighbours, so its equation gives \(d(q_n)=V_{q_n}(X)\) as required.
+\end{proof}
+
+\para{Proof of the theorem}
+For \(z\in\{0,1\}^{\N}\) let \(a_z(m)\) be the integer written in binary as a leading \(1\) followed by the first \(m\) bits of \(z\). Set
+\[
+                     k_z(m)=2^{a_z(m)}-1,\qquad m\ge1.
+\]
+These lengths are strictly increasing. Call \(z\) exceptional if some valid labelling of \(G_{k_z}\) lacks an acceptable decoration. By the lemma there is a sentence occurring at an open \(q_n\) in such a labelling for which \(F_{q_n}\) has no finite support inside \(S_n\). Let \(b_z\) be the least numbered such sentence over all such labellings.
+
+Suppose \(b_z=b_w=b\) for distinct \(z,w\). Take witnessing labellings and let \(S,U\) be their respective supports \(S_n\) at \(b\). Then \(S\cap U\) supports \(F_b\). For \(s\in S\cap U\), say \(s=e_m\) in the first graph, the intrinsic chain from \(s\) traverses whole blocks until reaching a proper \(q_j\). Hence
+\[
+            \ell(s)=\sum_{i=1}^{r} 2^{a_z(m_i)},\qquad m=m_1<\cdots<m_r.
+\]
+For example, a chain visiting blocks \(1\) and \(2\) for a sequence starting \(01\) has length \(2^2+2^5=36\). Its lowest set bit, in position \(2\), recovers the binary code \(10\) of the first prefix.
+
+The least exponent in the binary expansion of \(\ell(s)\) is \(a_z(m)\). In the other graph, with \(s=e_{m'}\), the same integer gives \(a_w(m')\). Equality forces \(m=m'\) and agreement of the first \(m\) bits. Distinct sequences share only finitely many prefixes, and there is just one \(e_m\) per index. So \(S\cap U\) is finite, a contradiction.
+
+Thus \(z\mapsto b_z\) injects the exceptional parameters into \(L\). All but countably many parameters work, and Cantor's theorem finishes the proof.\hfill\(\square\)
+
+\newpage
+\sect{4}{Where the distinction matters}
+It is tempting to put Yablo's sentences at the \(q_n\) and simply relay their values down the chains. This always works if one may specify a Boolean function separately at each vertex. In any solution the relays would give \(d(e_m)=d(q_m)\), while the rule at \(q_n\) would give
+\[
+             d(q_n)=1\quad\Longleftrightarrow\quad
+             d(e_m)=0\text{ for every }m>n.
+\]
+These equations reproduce Yablo's contradiction. Beringer proves the general sufficiency result for arbitrary Boolean networks~\cite[Corollary 4.3.4]{b}. To infer the sentence version as suggested on p.~93, one still needs some such network expressible by sentences on the graph. Our theorem shows why this step can fail.
+
+\para{When the lengths can be described}
+For comparison let \(k\) be arithmetically definable. Write \(t^j(b)\) for the code of the sentence obtained by wrapping \(b\) in \(j\) successive truth assertions, with \(t^0(b)\) the code of \(b\). By the diagonal lemma with parameters take \(Q(v)\) whose instance \(Q(n)\) says
+\[
+                    \text{for all }m>n,\quad \neg T\bigl(t^{k(m)}(Q(m))\bigr).
+\]
+Here the expression inside \(T\) abbreviates the arithmetically defined code, using substitution on the code of \(Q\). The equivalence holds for every interpretation of \(T\). Take the instances syntactically distinct, for instance by conjoining \(v=v\), with an outer connective other than \(T\). Label \(q_m\) by \(Q(m)\) and its preceding vertices by the successive truth assertions, the outermost at \(e_m\).
+
+Each displayed input is essential. At a queue vertex, changing that input alone when all the others are zero changes the output. At a relay this is immediate. Every reference graph of \(Q(0)\) must therefore contain this one, and a decoration would restrict to a solution of the impossible equations above. Thus even the simple choice \(k(m)=m\) in the figure gives a dangerous graph.
+
+\para{Scope}
+A canonical reference graph is contained in every reference graph of its root. There are at most countably many canonical graphs in a fixed language. The graphs \(G_{k_z}\) are pairwise nonisomorphic. Their vertices of infinite out-degree are the \(q_n\), the unique source is \(q_0\), and its neighbour of in-degree \(m\) is \(e_m\). Following the chain recovers \(k_z(m)\). We can thus discard all canonical cases. This proof leaves the canonical version and the reverse implication for \(\LT\) undecided. Zeng's counterexample concerns the reverse implication for arbitrary networks~\cite[Section 7.3]{z}.
+
+\para{Verification}
+\href{https://mackgrenfell.com/writing/yablo}{Lean 4.33.1 sources} prove the theorem and the countable exception bound with Choice. The written proof works in ZF, using least codes and countable binary compactness. The ZF claim and the definable-length comparison are outside the formal check.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize References}
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1pt}
+\bibitem{bs} T. Beringer and T. Schindler. \link{https://doi.org/10.1017/bsl.2017.37}{A graph-theoretic analysis of the semantic paradoxes}. Bulletin of Symbolic Logic 23 (2017), 442--492.
+\bibitem{b} T. Beringer. \link{https://edoc.ub.uni-muenchen.de/35655/}{Reference patterns of semantic paradoxes and the problem of their graph-theoretic characterization}. PhD thesis, LMU Munich, 2025.
+\bibitem{y} S. Yablo. \textit{Paradox without self-reference}. Analysis 53 (1993), 251--252.
+\bibitem{z} Q. Zeng. \link{https://arxiv.org/abs/2612.14981}{A note on dangerous digraphs without finitary Yablo minors}. arXiv:2612.14981 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
